@@ -1,0 +1,9 @@
+# Local files
+resume.html
+*.docx
+neon_header.svg
+extract_*.py
+extract_*.txt
+.DS_Store
+Thumbs.db
+*.log
