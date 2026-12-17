@@ -1,82 +1,102 @@
-/* main.js – Night Portfolio */
+'use strict';
 
-(function () {
-  'use strict';
+const projects = [...document.querySelectorAll('.project')];
+const filters = document.querySelector('.filters');
+const dialog = document.querySelector('dialog');
+const baseTitle = document.title;
+const homepage = document.querySelector('link[rel="canonical"]').href;
 
-  /* ========== Scroll Reveal ========== */
-  function initScrollReveal() {
-    var revealElements = document.querySelectorAll('.reveal');
-    if (!revealElements.length) return;
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    revealElements.forEach(function (el) { observer.observe(el); });
+function filterProjects(category) {
+  for (const button of filters.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === category));
   }
+  for (const project of projects) {
+    project.hidden = category !== 'all' && !project.dataset.type.split(' ').includes(category);
+  }
+}
 
-  /* ========== Smooth scroll for anchor links ========== */
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener('click', function (e) {
-        var targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        var target = document.querySelector(targetId);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) filterProjects(button.dataset.filter);
+});
+filters.hidden = false;
+
+// The article IDs double as permanent links. With JS off, each story stays inline.
+function showCurrentProject() {
+  const project = projects.find(item => item.id === location.hash.slice(1));
+  if (!project) {
+    dialog.close();
+    document.title = baseTitle;
+    return;
+  }
+  if (project.hidden) filterProjects('all');
+  const title = project.querySelector('h3').textContent;
+  dialog.querySelector('h2').textContent = title;
+  dialog.querySelector('.poster').src = project.querySelector('img').src;
+  dialog.querySelector('.body').replaceChildren(project.querySelector('.story').cloneNode(true));
+  dialog.querySelector('.notice').textContent = '';
+  document.title = title + ' · Night';
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+if (typeof dialog.showModal === 'function') {
+  document.documentElement.classList.add('enhanced');
+  for (const link of document.querySelectorAll('.card')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+      event.preventDefault();
+      history.pushState({ fromCard: true }, '', link.hash);
+      showCurrentProject();
     });
   }
-
-  /* ========== GitHub repo visibility check ========== */
-  function initRepoStatus() {
-    var cards = document.querySelectorAll('.project-card[data-repo]');
-    cards.forEach(function (card) {
-      var repo = card.getAttribute('data-repo');
-      var link = card.querySelector('.project-link');
-      var badge = card.querySelector('.repo-status');
-      if (!repo || !badge) return;
-
-      fetch('https://api.github.com/repos/' + repo)
-        .then(function (res) {
-          if (res.ok) {
-            return res.json().then(function (data) {
-              badge.textContent = data.private ? 'Private' : 'Public';
-              badge.classList.add(data.private ? 'status-private' : 'status-public');
-              if (data.private && link) {
-                link.classList.add('link-disabled');
-                link.removeAttribute('href');
-                link.setAttribute('aria-disabled', 'true');
-              }
-            });
-          } else {
-            badge.textContent = 'Private';
-            badge.classList.add('status-private');
-            if (link) {
-              link.classList.add('link-disabled');
-              link.removeAttribute('href');
-              link.setAttribute('aria-disabled', 'true');
-            }
-          }
-        })
-        .catch(function () {
-          badge.textContent = '...';
-          badge.classList.add('status-unknown');
-        });
-    });
-  }
-
-  /* ========== Init ========== */
-  document.addEventListener('DOMContentLoaded', function () {
-    initScrollReveal();
-    initSmoothScroll();
-    initRepoStatus();
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-})();
+  dialog.addEventListener('close', () => {
+    const project = projects.find(item => item.id === location.hash.slice(1));
+    if (!project || dialog.open) return;
+    document.title = baseTitle;
+    if (history.state?.fromCard) {
+      history.back();
+    } else {
+      // A visitor followed a shared link directly. Keep them on the portfolio.
+      history.replaceState(null, '', '#projects');
+      project.querySelector('.card').focus({ preventScroll: true });
+      project.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+  window.addEventListener('hashchange', showCurrentProject);
+  showCurrentProject();
+}
+
+for (const button of document.querySelectorAll('.copy')) {
+  const inDialog = dialog.contains(button);
+  const notice = document.querySelector(inDialog ? 'dialog .notice' : 'body > .notice');
+  let timer;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const url = homepage + (inDialog ? location.hash : '');
+    try {
+      await navigator.clipboard.writeText(url);
+      notice.textContent = inDialog ? '已复制项目链接' : '已复制作品集链接';
+      clearTimeout(timer);
+      timer = setTimeout(() => { notice.textContent = ''; }, 2100);
+    } catch {
+      window.prompt('请复制下方链接', url);
+    }
+  });
+}
+
+const cat = document.querySelector('.cat');
+cat.hidden = false;
+let heartTimer;
+cat.addEventListener('click', () => {
+  cat.classList.add('happy');
+  clearTimeout(heartTimer);
+  heartTimer = setTimeout(() => cat.classList.remove('happy'), 1300);
+});

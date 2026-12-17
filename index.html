@@ -2,357 +2,240 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Night - building things with AI. AI 应用开发者，自研 MCP 工具、桌面宠物、无障碍学习平台。">
-  <meta name="theme-color" content="#0a0e17">
-  <title>Night — building things with AI</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2300e5ff' x='10' y='10' width='35' height='35' rx='4'/><rect fill='%23b388ff' x='55' y='10' width='35' height='35' rx='4'/><rect fill='%23ff4081' x='10' y='55' width='35' height='35' rx='4'/><rect fill='%2369f0ae' x='55' y='55' width='35' height='35' rx='4'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night · AI 应用开发者作品集</title>
+  <meta name="description" content="我是 Night，一名独立开发者。看看我用 AI 辅助开发的 Ω Notes、桌面宠物、无障碍英语学习平台和其他作品。">
+  <meta name="theme-color" content="#0b0d20">
+  <link rel="canonical" href="https://nightmin.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Night · AI 应用开发者作品集">
+  <meta property="og:description" content="从离线笔记、桌面宠物到无障碍英语学习平台。查看项目、关键代码和已发布的应用。">
+  <meta property="og:url" content="https://nightmin.com/">
+  <meta property="og:image" content="https://nightmin.com/assets/share.png">
+  <meta property="og:image:alt" content="Night 的像素夜景与精选作品">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/moon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
 </head>
 <body>
-
-  <!-- ============ Hero ============ -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <svg class="hero-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
-        <rect fill="#0a0e17" width="800" height="200"/>
-        <!-- grid left -->
-        <g opacity="0.3" stroke="#161b22" stroke-width="0.5">
-          <line x1="0" y1="0" x2="0" y2="200"/><line x1="20" y1="0" x2="20" y2="200"/>
-          <line x1="40" y1="0" x2="40" y2="200"/><line x1="60" y1="0" x2="60" y2="200"/>
-          <line x1="80" y1="0" x2="80" y2="200"/><line x1="100" y1="0" x2="100" y2="200"/>
-          <line x1="0" y1="20" x2="100" y2="20"/><line x1="0" y1="40" x2="100" y2="40"/>
-          <line x1="0" y1="60" x2="100" y2="60"/><line x1="0" y1="80" x2="100" y2="80"/>
-          <line x1="0" y1="100" x2="100" y2="100"/><line x1="0" y1="120" x2="100" y2="120"/>
-          <line x1="0" y1="140" x2="100" y2="140"/><line x1="0" y1="160" x2="100" y2="160"/>
-          <line x1="0" y1="180" x2="100" y2="180"/>
-        </g>
-        <!-- grid right -->
-        <g opacity="0.3" stroke="#161b22" stroke-width="0.5">
-          <line x1="700" y1="0" x2="700" y2="200"/><line x1="720" y1="0" x2="720" y2="200"/>
-          <line x1="740" y1="0" x2="740" y2="200"/><line x1="760" y1="0" x2="760" y2="200"/>
-          <line x1="780" y1="0" x2="780" y2="200"/><line x1="800" y1="0" x2="800" y2="200"/>
-          <line x1="700" y1="20" x2="800" y2="20"/><line x1="700" y1="40" x2="800" y2="40"/>
-          <line x1="700" y1="60" x2="800" y2="60"/><line x1="700" y1="80" x2="800" y2="80"/>
-          <line x1="700" y1="100" x2="800" y2="100"/><line x1="700" y1="120" x2="800" y2="120"/>
-          <line x1="700" y1="140" x2="800" y2="140"/><line x1="700" y1="160" x2="800" y2="160"/>
-          <line x1="700" y1="180" x2="800" y2="180"/>
-        </g>
-        <!-- falling blocks left — end before stacked blocks (y<140) -->
-        <rect fill="#00e5ff" x="20" y="-20" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-20;120" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.7;0" dur="3.2s" repeatCount="indefinite"/></rect>
-        <rect fill="#b388ff" x="60" y="-40" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-40;125" dur="4s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.7;0.6;0" dur="4s" begin="0.8s" repeatCount="indefinite"/></rect>
-        <rect fill="#ff4081" x="0" y="-30" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-30;118" dur="2.8s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0.7;0" dur="2.8s" begin="1.6s" repeatCount="indefinite"/></rect>
-        <rect fill="#69f0ae" x="40" y="-50" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-50;115" dur="3.6s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.6;0" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></rect>
-        <rect fill="#ffab40" x="80" y="-20" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-20;122" dur="3s" begin="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.7;0.6;0" dur="3s" begin="2.1s" repeatCount="indefinite"/></rect>
-        <!-- falling blocks right -->
-        <rect fill="#ffff00" x="720" y="-60" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-60;120" dur="3.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.7;0.6;0" dur="3.4s" begin="1.2s" repeatCount="indefinite"/></rect>
-        <rect fill="#448aff" x="740" y="-30" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-30;115" dur="4.2s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.6;0" dur="4.2s" begin="0.5s" repeatCount="indefinite"/></rect>
-        <rect fill="#ff4081" x="700" y="-50" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-50;120" dur="2.9s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0.7;0" dur="2.9s" begin="1.8s" repeatCount="indefinite"/></rect>
-        <rect fill="#69f0ae" x="760" y="-20" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-20;122" dur="3.8s" begin="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.7;0.6;0" dur="3.8s" begin="2.5s" repeatCount="indefinite"/></rect>
-        <rect fill="#b388ff" x="780" y="-40" width="18" height="18" rx="2" opacity="0"><animate attributeName="y" values="-40;125" dur="3.6s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.6;0.5;0" dur="3.6s" begin="1.4s" repeatCount="indefinite"/></rect>
-        <!-- stacked left -->
-        <rect fill="#00e5ff" x="0" y="180" width="18" height="18" rx="2" opacity="0.45"/>
-        <rect fill="#b388ff" x="20" y="180" width="18" height="18" rx="2" opacity="0.55"/>
-        <rect fill="#ff4081" x="40" y="180" width="18" height="18" rx="2" opacity="0.35"/>
-        <rect fill="#69f0ae" x="60" y="180" width="18" height="18" rx="2" opacity="0.6"/>
-        <rect fill="#ffab40" x="80" y="180" width="18" height="18" rx="2" opacity="0.45"/>
-        <rect fill="#ffff00" x="20" y="160" width="18" height="18" rx="2" opacity="0.35"/>
-        <rect fill="#448aff" x="40" y="160" width="18" height="18" rx="2" opacity="0.4"/>
-        <rect fill="#ff4081" x="0" y="160" width="18" height="18" rx="2" opacity="0.35"/>
-        <rect fill="#69f0ae" x="40" y="140" width="18" height="18" rx="2" opacity="0.25"/>
-        <!-- stacked right -->
-        <rect fill="#448aff" x="700" y="180" width="18" height="18" rx="2" opacity="0.5"/>
-        <rect fill="#ffff00" x="720" y="180" width="18" height="18" rx="2" opacity="0.45"/>
-        <rect fill="#69f0ae" x="740" y="180" width="18" height="18" rx="2" opacity="0.6"/>
-        <rect fill="#b388ff" x="760" y="180" width="18" height="18" rx="2" opacity="0.35"/>
-        <rect fill="#00e5ff" x="780" y="180" width="18" height="18" rx="2" opacity="0.45"/>
-        <rect fill="#ffab40" x="720" y="160" width="18" height="18" rx="2" opacity="0.35"/>
-        <rect fill="#ff4081" x="740" y="160" width="18" height="18" rx="2" opacity="0.4"/>
-        <rect fill="#ffff00" x="700" y="160" width="18" height="18" rx="2" opacity="0.35"/>
-        <rect fill="#69f0ae" x="740" y="140" width="18" height="18" rx="2" opacity="0.25"/>
-      </svg>
-    </div>
-
-    <div class="hero-content">
-      <h1 class="hero-name">Night</h1>
-      <p class="hero-subtitle">building things with AI</p>
-      <p class="hero-accent">// accessibility matters</p>
-    </div>
-
-    <p class="hero-tagline">
-      <span>const</span> approach = <span>"AI-driven development"</span>;
-    </p>
-
-    <div class="scroll-cue" aria-hidden="true">
-      <span>scroll</span>
-      <div class="scroll-cue-line"></div>
-    </div>
-  </section>
-
-  <!-- ============ Neural Network Divider ============ -->
-  <svg class="divider-svg" viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
-    <rect fill="#0a0e17" width="800" height="100"/>
-    <!-- connections -->
-    <g stroke="#1e2430" stroke-width="1" fill="none">
-      <line x1="100" y1="25" x2="280" y2="18"/><line x1="100" y1="25" x2="280" y2="50"/><line x1="100" y1="25" x2="280" y2="82"/>
-      <line x1="100" y1="50" x2="280" y2="18"/><line x1="100" y1="50" x2="280" y2="50"/><line x1="100" y1="50" x2="280" y2="82"/>
-      <line x1="100" y1="75" x2="280" y2="18"/><line x1="100" y1="75" x2="280" y2="50"/><line x1="100" y1="75" x2="280" y2="82"/>
-      <line x1="280" y1="18" x2="520" y2="30"/><line x1="280" y1="18" x2="520" y2="70"/>
-      <line x1="280" y1="50" x2="520" y2="30"/><line x1="280" y1="50" x2="520" y2="70"/>
-      <line x1="280" y1="82" x2="520" y2="30"/><line x1="280" y1="82" x2="520" y2="70"/>
-      <line x1="520" y1="30" x2="700" y2="50"/><line x1="520" y1="70" x2="700" y2="50"/>
-    </g>
-    <!-- pulses -->
-    <circle r="2" fill="#00e5ff" opacity="0"><animate attributeName="cx" values="100;280" dur="1.5s" repeatCount="indefinite"/><animate attributeName="cy" values="25;50" dur="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0.9;0" dur="1.5s" repeatCount="indefinite"/></circle>
-    <circle r="2" fill="#b388ff" opacity="0"><animate attributeName="cx" values="100;280" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="cy" values="75;18" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.8;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle>
-    <circle r="2" fill="#69f0ae" opacity="0"><animate attributeName="cx" values="280;520" dur="1.6s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="cy" values="18;70" dur="1.6s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0.9;0" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle>
-    <circle r="2" fill="#ff4081" opacity="0"><animate attributeName="cx" values="280;520" dur="1.4s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="cy" values="82;30" dur="1.4s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.8;0" dur="1.4s" begin="0.3s" repeatCount="indefinite"/></circle>
-    <circle r="2" fill="#ffab40" opacity="0"><animate attributeName="cx" values="520;700" dur="1.3s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="cy" values="30;50" dur="1.3s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0.9;0" dur="1.3s" begin="1.2s" repeatCount="indefinite"/></circle>
-    <circle r="2" fill="#b388ff" opacity="0"><animate attributeName="cx" values="520;700" dur="1.5s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="cy" values="70;50" dur="1.5s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.8;0" dur="1.5s" begin="0.5s" repeatCount="indefinite"/></circle>
-    <!-- nodes -->
-    <circle cx="100" cy="25" r="4" fill="#0a0e17" stroke="#00e5ff" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="2s" repeatCount="indefinite"/></circle>
-    <circle cx="100" cy="50" r="4" fill="#0a0e17" stroke="#69f0ae" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.3s" begin="0.4s" repeatCount="indefinite"/></circle>
-    <circle cx="100" cy="75" r="4" fill="#0a0e17" stroke="#b388ff" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="1.8s" begin="0.8s" repeatCount="indefinite"/></circle>
-    <circle cx="280" cy="18" r="4" fill="#0a0e17" stroke="#ff4081" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.1s" begin="0.5s" repeatCount="indefinite"/></circle>
-    <circle cx="280" cy="50" r="4" fill="#0a0e17" stroke="#ffab40" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="1.9s" begin="0.2s" repeatCount="indefinite"/></circle>
-    <circle cx="280" cy="82" r="4" fill="#0a0e17" stroke="#00e5ff" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.4s" begin="1s" repeatCount="indefinite"/></circle>
-    <circle cx="520" cy="30" r="4" fill="#0a0e17" stroke="#69f0ae" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.2s" begin="0.3s" repeatCount="indefinite"/></circle>
-    <circle cx="520" cy="70" r="4" fill="#0a0e17" stroke="#b388ff" stroke-width="1.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="1.7s" begin="0.9s" repeatCount="indefinite"/></circle>
-    <circle cx="700" cy="50" r="5" fill="#0a0e17" stroke="#ffab40" stroke-width="2"><animate attributeName="opacity" values="0.6;1;0.6" dur="2s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="r" values="5;6;5" dur="2s" begin="1.5s" repeatCount="indefinite"/></circle>
-    <!-- labels -->
-    <text fill="#30363d" font-family="-apple-system,Segoe UI,sans-serif" font-size="8" x="100" y="95" text-anchor="middle">input</text>
-    <text fill="#30363d" font-family="-apple-system,Segoe UI,sans-serif" font-size="8" x="400" y="95" text-anchor="middle">hidden layers</text>
-    <text fill="#30363d" font-family="-apple-system,Segoe UI,sans-serif" font-size="8" x="700" y="95" text-anchor="middle">output</text>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.8 4-4M8.5 10l-3 3a4 4 0 1 0 5.6 5.6l2.9-2.9M10 8.3l2.9-2.9a4 4 0 0 1 5.6 5.6l-3 3"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23A11.6 11.6 0 0 1 12 5.78c1.02 0 2.04.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18a4.62 4.62 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.48 5.93.43.37.81 1.1.81 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></symbol>
   </svg>
-
-  <!-- ============ Projects ============ -->
-  <section class="section" id="projects">
-    <div class="container">
-      <header class="section-header reveal">
-        <span class="section-label">Projects</span>
-        <h2 class="section-title">我造过的东西</h2>
-        <p class="section-subtitle">每一个都是从想法到产品的完整旅程，AI 是我的副驾。</p>
-      </header>
-
-      <div class="projects-stack">
-        <!-- CET-4 -->
-        <article class="project-card reveal" data-accent="cyan" data-repo="NightMin2002/english_cet4">
-          <div class="project-card-header">
-            <div class="project-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-            </div>
-            <div>
-              <h3 class="project-name">无障碍 CET-4 学习平台 <span class="project-badge">全国二等奖</span></h3>
-              <p class="project-meta">独立开发者 & 产品负责人 · 个人独立开发，从一个公益念头到 AIGC 国赛获奖</p>
-            </div>
-          </div>
-          <p class="project-desc">面向听障群体的英语四级学习网站。从自身听力障碍出发，设计了一个不依赖听力的学习方案。接入多个 AI 模型实现智能问答，配合手语视频教学、情景对话练习等模块，让听障学生也能高效备考。</p>
-          <ul class="project-features">
-            <li>通过 Prompt Engineering 驱动核心功能，AI 智能问答支持多轮对话</li>
-            <li>手语视频教学模块、情景对话练习、词汇分类管理</li>
-            <li>累计迭代 6 个版本，从用户视角反复打磨交互体验</li>
-            <li>凭借项目创新性与社会价值，获 AIGC 创新赛全国二等奖</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag">JavaScript</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">AI / SSE</span>
-            <span class="tag">Prompt Engineering</span>
-          </div>
-          <div class="project-footer-row">
-            <a href="https://github.com/NightMin2002/english_cet4" class="project-link" target="_blank">
-              GitHub
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <span class="repo-status">...</span>
-          </div>
-        </article>
-
-        <!-- Desktop Pet -->
-        <article class="project-card reveal" data-accent="orange" data-repo="NightMin2002/GodotDesktopPet">
-          <div class="project-card-header">
-            <div class="project-icon" style="background: rgba(255,171,64,0.08);">
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-4-8c.79 0 1.5-.71 1.5-1.5S8.79 9 8 9s-1.5.71-1.5 1.5S7.21 12 8 12zm8 0c.79 0 1.5-.71 1.5-1.5S16.79 9 16 9s-1.5.71-1.5 1.5.71 1.5 1.5 1.5zm-4 5.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
-            </div>
-            <div>
-              <h3 class="project-name">桌面宠物 -- 科幻风格 Windows 桌面伴侣</h3>
-              <p class="project-meta">Godot 4.x + GDScript + C# · 独立开发，已发布 v2.0</p>
-            </div>
-          </div>
-          <p class="project-desc">一个科幻风格的 Windows 桌面宠物应用。宠物是一个 Canvas 全绘制的单眼圆球（没有任何精灵图），性格设定为 kuudere 冰山系。通过 C# 桥接 Win32 API 实现 DWM 窗口穿透，解决了 Godot OpenGL 渲染器的透明窗口难题。</p>
-          <ul class="project-features">
-            <li><strong>DWM 穿透：</strong>C# 注入 WS_EX_LAYERED，双模式（完美/回退），解决 Godot 不支持 WS_EX_TRANSPARENT 的问题</li>
-            <li><strong>幽灵墙系统：</strong>实时感知桌面窗口，将窗口边缘映射为物理碰撞体，三种交互模式</li>
-            <li><strong>Canvas 全绘制：</strong>外壳、单眼、虹膜、特效全部通过 _draw() API 实时渲染</li>
-            <li><strong>有限状态机：</strong>idle / walk / jump / drag / fall / retreat 六种状态</li>
-            <li><strong>克隆分身：</strong>最多 5 个分身，各自独立 FSM + 物理 + 调色板</li>
-            <li><strong>PCK 游戏扩展包：</strong>BaseGame 接口 + GameManager 生命周期管理，已实现 AI 对战井字棋</li>
-            <li><strong>其他：</strong>提醒面板、主题换色（HSV 色轮）、屏幕穿越、深夜休眠、瞳孔鼠标追踪等 15+ 功能模块</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag">GDScript</span>
-            <span class="tag">C# / .NET 8</span>
-            <span class="tag">Win32 API</span>
-            <span class="tag">Canvas 绘制</span>
-            <span class="tag">FSM</span>
-            <span class="tag">PCK 扩展</span>
-          </div>
-          <div class="project-footer-row">
-            <a href="https://github.com/NightMin2002/GodotDesktopPet" class="project-link" target="_blank">
-              GitHub
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <span class="repo-status">...</span>
-          </div>
-        </article>
-
-        <!-- MCP Tools -->
-        <article class="project-card reveal" data-accent="green" data-repo="NightMin2002/mcp-my-memory">
-          <div class="project-card-header">
-            <div class="project-icon" style="background: rgba(105,240,174,0.08);">
-              <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
-            </div>
-            <div>
-              <h3 class="project-name">AI 工具链 -- 自研 MCP Server 工具集</h3>
-              <p class="project-meta">Node.js + TypeScript + MCP 协议 · 两个独立开发的 AI 工具服务，均已开源并投入日常使用</p>
-            </div>
-          </div>
-          <p class="project-desc">不满足于使用现有 AI 工具，从实际痛点出发自研了两个 MCP Server。理解 MCP 协议规范并独立实现完整 Server，涵盖工具注册、参数校验、结果序列化等全流程。</p>
-          <div class="project-sub">
-            <h4 class="project-sub-name">mcp-my-memory -- 跨平台 AI 记忆系统</h4>
-            <ul class="project-features">
-              <li>分层存储：规则 / 踩坑 / 知识 / 档案四类记忆，按需加载</li>
-              <li>作用域隔离：同一条记忆可指定在不同 AI 平台的可见性</li>
-              <li>8 个工具：recall / record / search / read / update / delete / manage / profile</li>
-              <li>模糊检索：基于 fuse.js 的加权搜索，支持 searchSummary 同义词命中</li>
-            </ul>
-          </div>
-          <div class="project-sub">
-            <h4 class="project-sub-name">my-web-fetcher -- 网页抓取与交互 MCP</h4>
-            <ul class="project-features">
-              <li>Playwright 驱动的 12 工具集，支持 SPA 自动滚动渲染</li>
-              <li>登录态持久化：浏览器会话管理，跨请求保持 cookie</li>
-              <li>多引擎搜索：Google / Bing / DuckDuckGo 自动选择</li>
-              <li>输出格式化：HTML 转 Markdown、PDF 导出、截图</li>
-            </ul>
-          </div>
-          <div class="project-tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">MCP Protocol</span>
-            <span class="tag">Playwright</span>
-            <span class="tag">fuse.js</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links-group">
-              <a href="https://github.com/NightMin2002/mcp-my-memory" class="project-link" target="_blank">
-                mcp-my-memory
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <a href="https://github.com/NightMin2002/my-web-fetcher-mcp" class="project-link" target="_blank">
-                my-web-fetcher
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-            <span class="repo-status">...</span>
-          </div>
-        </article>
-
-        <!-- IDE -->
-        <article class="project-card reveal" data-accent="purple" data-repo="NightMin2002/CSS-System-Refactored">
-          <div class="project-card-header">
-            <div class="project-icon" style="background: rgba(179,136,255,0.08);">
-              <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
-            </div>
-            <div>
-              <h3 class="project-name">前端 IDE + AI 编码助手</h3>
-              <p class="project-meta">独立开发的在线 IDE，集成实时预览、代码片段管理、AI 辅助编码</p>
-            </div>
-          </div>
-          <p class="project-desc">写完代码立刻看到效果。AI 帮你生成代码、拆解任务、调试 Bug。支持 HTML/CSS/JS 三种语言实时运行和所见即所得编辑。</p>
-          <ul class="project-features">
-            <li>毫秒级代码实时预览，三语言独立编辑区域</li>
-            <li>AI 对话与代码生成，支持任务拆解和智能调试</li>
-            <li>代码片段管理，快速复用常用模板</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag">JavaScript</span>
-            <span class="tag">CSS</span>
-            <span class="tag">AI Agent</span>
-            <span class="tag">Vercel</span>
-          </div>
-          <div class="project-footer-row">
-            <a href="https://github.com/NightMin2002/CSS-System-Refactored" class="project-link" target="_blank">
-              GitHub
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <span class="repo-status">...</span>
-          </div>
-        </article>
+  <a class="skip" href="#projects">跳到作品</a>
+  <header class="sky" id="top">
+    <div class="scene">
+      <img src="assets/night.png" alt="" width="720" height="264" fetchpriority="high">
+      <i></i><i></i><i></i><i></i><i></i>
+      <button class="cat" type="button" aria-label="摸摸屋顶上的猫" hidden>
+        <svg viewBox="0 0 13 12" aria-hidden="true"><path fill="#ff92b5" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path fill="#ffe5db" d="M2 3h2v1H3v1H2z"/></svg>
+      </button>
+    </div>
+    <nav class="wrap" aria-label="主导航">
+      <a class="brand" href="#top"><img src="assets/moon.svg" width="35" height="35" alt="">Night</a>
+      <a href="#projects">作品</a>
+      <a href="#about">关于我</a>
+      <a class="github" href="https://github.com/NightMin2002" target="_blank" rel="noopener" aria-label="Night 的 GitHub 主页">
+        <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+      </a>
+    </nav>
+    <div class="intro wrap">
+      <h1>你好，我是 <span>Night</span><svg aria-hidden="true" viewBox="0 0 40 40" class="shine"><path fill="#ffe2a0" d="M12 3h4v8h4v4h8v4h-8v4h-4v8h-4v-8H8v-4H0v-4h8v-4h4z"/><path fill="#bb9aff" d="M32 24h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/></svg></h1>
+      <p>独立开发者，用 AI 做工具、游戏和无障碍应用。</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">查看作品<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button" href="mailto:3091802204@qq.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>联系我</a>
       </div>
     </div>
-  </section>
-
-  <!-- ============ About ============ -->
-  <section class="section about" id="about">
-    <div class="container">
-      <header class="section-header reveal">
-        <span class="section-label">About</span>
-        <h2 class="section-title">关于我</h2>
-      </header>
-      <div class="about-content reveal">
-        <p class="about-bio">计算机科学与技术本科 · 2026 届</p>
-        <p class="about-bio">全国 AIGC 创新赛二等奖获得者</p>
-        <p class="about-bio">专注 AI 应用开发与工具开发</p>
-        <p class="about-bio about-bio-sub">产品是我想的，方向是我定的，AI 帮我写代码。</p>
-        <div class="about-skills">
-          <span class="skill-tag" data-color="cyan">TypeScript</span>
-          <span class="skill-tag" data-color="cyan">JavaScript</span>
-          <span class="skill-tag" data-color="green">Node.js</span>
-          <span class="skill-tag" data-color="orange">Godot</span>
-          <span class="skill-tag" data-color="orange">GDScript</span>
-          <span class="skill-tag" data-color="orange">C#</span>
-          <span class="skill-tag" data-color="purple">MCP Protocol</span>
-          <span class="skill-tag" data-color="purple">Playwright</span>
-          <span class="skill-tag" data-color="cyan">HTML / CSS</span>
-          <span class="skill-tag" data-color="pink">Prompt Engineering</span>
-          <span class="skill-tag" data-color="green">Git</span>
-          <span class="skill-tag" data-color="green">Vercel</span>
+  </header>
+  <main class="wrap">
+    <section id="projects" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title"><svg class="pixel" viewBox="0 0 28 24" aria-hidden="true"><path fill="#896de1" d="M2 2h10v2h2v1h12v2h2v13h-2v2H2v-2H0V4h2z"/><path fill="#eee6ff" d="M4 7h19v10H4z"/><path fill="#bcabff" d="M0 9h28v11h-2v2H2v-2H0z"/><path fill="#a389ed" d="M2 20h24v2H2z"/></svg>精选作品</h2>
+        <div class="filters" role="group" aria-label="按类型筛选作品" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="app" aria-pressed="false">应用</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI 工具</button>
+          <button type="button" data-filter="game" aria-pressed="false">游戏</button>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="grid">
 
-  <!-- ============ Philosophy ============ -->
-  <section class="philosophy reveal">
-    <p class="philosophy-quote">
-      <span class="hl-comment">// how I work</span><br>
-      <span class="hl-cyan">idea</span>
-      .then(<span class="hl-green">AI.code</span>)<br>
-      .then(<span class="hl-purple">debug</span>)<br>
-      .then(<span class="hl-cyan">iterate</span>)<br>
-      .catch(<span class="hl-green">learn</span>)
-    </p>
-  </section>
+        <!-- Ω Notes -->
+        <article class="project" id="omega-notes" data-type="app">
+          <a class="card" href="#omega-notes">
+            <div class="cover">
+              <img src="assets/omega.png" alt="" width="216" height="106">
+            </div>
+            <div class="summary">
+              <h3>Ω Notes<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>电脑和手机都能离线记笔记，联网后同步。</p>
+              <small>Vue 3 · TypeScript · Tauri</small>
+            </div>
+          </a>
+          <div class="story">
+            <p>同一篇笔记，在电脑和手机上断网改了两次。重新联网时，应该留下哪一版？</p>
+            <p>我的做法是两版都留。笔记先写入本地 SQLite，用户可以接入自己的 Supabase 开启同步。两端的修改冲突时，应用会生成一份带「同步冲突」标签的副本，方便逐段比对。</p>
+            <p>自动化测试还覆盖了上传期间继续编辑、云端写入失败等情况。Windows 和 Android 安装包都通过 GitHub Actions 构建。</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/NightMin2002/omega-notes/releases/latest" target="_blank" rel="noopener">下载安装包</a>
+              <a class="button" href="https://github.com/NightMin2002/omega-notes" target="_blank" rel="noopener">项目源码</a>
+              <a class="button" href="https://github.com/NightMin2002/omega-notes/blob/main/src/data/sync-engine.ts" target="_blank" rel="noopener">同步实现</a>
+              <a class="button" href="https://github.com/NightMin2002/omega-notes/blob/main/tests/sync-engine.test.ts" target="_blank" rel="noopener">测试用例</a>
+            </div>
+          </div>
+        </article>
 
-  <!-- ============ Footer ============ -->
-  <footer class="footer">
-    <div class="footer-links">
-      <a href="https://github.com/NightMin2002" class="footer-link" target="_blank">
-        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="mailto:3091802204@qq.com" class="footer-link">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        3091802204@qq.com
-      </a>
-    </div>
-    <p class="footer-note">built with AI, shipped by Night</p>
+        <!-- 桌面宠物 -->
+        <article class="project" id="desktop-pet" data-type="app">
+          <a class="card" href="#desktop-pet">
+            <div class="cover">
+              <img src="assets/pet.png" alt="" width="216" height="106">
+            </div>
+            <div class="summary">
+              <h3>桌面宠物<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>一只在 Windows 窗口间跳跃的机械宠物。</p>
+              <small>Godot · GDScript · C#</small>
+            </div>
+          </a>
+          <div class="story">
+            <p>我想让桌面上的小家伙站在窗口边缘、跟着鼠标转动眼睛，同时不影响正常办公。它的眼睛、外壳和光效都由代码实时绘制。</p>
+            <p>我用 C# 读取窗口位置，把可见的边缘变成宠物的落脚点。鼠标碰到宠物时可以拖动它，离开后点击会落到下方的应用上。</p>
+            <p>最容易出问题的是边界。鼠标在边缘来回移动时，窗口会反复切换状态。我给离开动作加了很短的缓冲时间，减少闪烁和误触。</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/NightMin2002/GodotDesktopPet/releases/latest" target="_blank" rel="noopener">下载 Windows 版</a>
+              <a class="button" href="https://github.com/NightMin2002/GodotDesktopPet" target="_blank" rel="noopener">项目源码</a>
+              <a class="button" href="https://github.com/NightMin2002/GodotDesktopPet/blob/v2.3/core/hit_region_manager.gd#L137-L180" target="_blank" rel="noopener">鼠标穿透实现</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 无障碍 CET-4 学习平台 -->
+        <article class="project" id="cet4" data-type="app ai">
+          <a class="card" href="#cet4">
+            <div class="cover">
+              <img src="assets/cet4.png" alt="" width="216" height="106">
+              <span class="award"><svg aria-hidden="true" viewBox="0 0 18 18"><path fill="currentColor" d="M4 1h10v2h3v5h-2v2h-3v1h-2v3h3v2H5v-2h3v-3H6v-1H3V8H1V3h3zm0 4H3v2h1v1h1zm10 0-1 3h1V7h1V5z" fill-rule="evenodd"/></svg>全国二等奖</span>
+            </div>
+            <div class="summary">
+              <h3>无障碍 CET-4 学习平台<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>用 AI 问答和手语视频陪听障学生备考。</p>
+              <small>JavaScript · Node.js · SSE</small>
+            </div>
+          </a>
+          <div class="story">
+            <p>我从自己的听障经历出发，想解决备考时常遇到的一个问题。遇到听不清的讲解，能不能换一种方式继续学？</p>
+            <p>我把手语视频、分类词汇和情景对话放在一起。学习者遇到不理解的表达，可以通过文字向 AI 提问，并结合上文继续追问。</p>
+            <p>我负责产品设计与开发，接入多个模型，用流式输出逐步呈现回答。项目经历了六个版本的迭代，获得全国 AIGC 创新赛二等奖。</p>
+            <div class="actions">
+              <a class="button primary" href="mailto:3091802204@qq.com?subject=%E4%BA%A4%E6%B5%81%E9%A1%B9%E7%9B%AE%20%C2%B7%20%E6%97%A0%E9%9A%9C%E7%A2%8D%20CET-4%20%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0">联系我交流项目</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MCP 工具集 -->
+        <article class="project" id="mcp" data-type="ai">
+          <a class="card" href="#mcp">
+            <div class="cover">
+              <img src="assets/mcp.png" alt="" width="216" height="106">
+            </div>
+            <div class="summary">
+              <h3>MCP 工具集<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>让 AI 助手记住项目约定，搜索和阅读网页。</p>
+              <small>TypeScript · Node.js · Playwright</small>
+            </div>
+          </a>
+          <div class="story">
+            <p>切换 AI 助手时，我经常得重新交代项目约定。为此，我做了一个记忆服务，把开发规则、踩过的坑和常用知识分开存储，还能控制哪些客户端可以读到每条记录。</p>
+            <p>另一个服务让 AI 助手可以读取动态网页。我用 Playwright 渲染页面，提取正文并转换成 Markdown。连续操作时复用浏览器会话，省去反复打开页面的步骤。</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/NightMin2002/my-web-fetcher-mcp/blob/main/src/tools/fetch.ts" target="_blank" rel="noopener">网页提取模块</a>
+              <a class="button" href="https://github.com/NightMin2002/my-web-fetcher-mcp/blob/main/src/tools/session.ts" target="_blank" rel="noopener">会话管理模块</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 霓虹方块 -->
+        <article class="project" id="app-zero" data-type="game">
+          <a class="card" href="#app-zero">
+            <div class="cover">
+              <img src="assets/blocks.png" alt="" width="216" height="106">
+            </div>
+            <div class="summary">
+              <h3>霓虹方块<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>解锁技能，挑战六种不同的消除玩法。</p>
+              <small>React Native · Expo · Skia</small>
+            </div>
+          </a>
+          <div class="story">
+            <p>我想让同一套方块规则有更多玩法。玩家可以选择重力、反转或隐形等模式，积累星币，逐步解锁技能和新的棋盘尺寸。</p>
+            <p>我负责玩法和产品设计，借助 AI 编程工具实现游戏。任务系统会在每天首次进入时刷新挑战，结算时更新进度，领取奖励后保存状态，避免重复发放。</p>
+            <p>游戏用 Skia 绘制棋盘和粒子效果。仓库提供了项目源码和 Android 构建说明。</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/NightMin2002/App-Zero" target="_blank" rel="noopener">项目源码</a>
+              <a class="button" href="https://github.com/NightMin2002/App-Zero/blob/master/src/tasks.js#L178-L266" target="_blank" rel="noopener">任务系统</a>
+              <a class="button" href="https://github.com/NightMin2002/App-Zero/blob/master/docs/BUILD.md" target="_blank" rel="noopener">构建说明</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI 前端编辑器 -->
+        <article class="project" id="ai-ide" data-type="ai">
+          <a class="card" href="#ai-ide">
+            <div class="cover">
+              <img src="assets/ide.png" alt="" width="216" height="106">
+            </div>
+            <div class="summary">
+              <h3>AI 前端编辑器<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>边写代码边看效果，遇到问题随时问 AI。</p>
+              <small>HTML · CSS · JavaScript</small>
+            </div>
+          </a>
+          <div class="story">
+            <p>我把 HTML、CSS 和 JavaScript 编辑器放在同一个页面，修改代码时可以直接看到渲染结果，还可以把常用片段保存成模板。</p>
+            <p>碰到实现难点时，可以在编辑器里让 AI 把任务拆成几步，生成代码片段，或帮忙分析错误。拿到建议后，马上就能在预览区验证修改效果。</p>
+            <div class="actions">
+              <a class="button primary" href="mailto:3091802204@qq.com?subject=%E4%BA%A4%E6%B5%81%E9%A1%B9%E7%9B%AE%20%C2%B7%20AI%20%E5%89%8D%E7%AB%AF%E7%BC%96%E8%BE%91%E5%99%A8">联系我交流项目</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title"><svg class="pixel" viewBox="0 0 28 26" aria-hidden="true"><path fill="#baabfb" d="M2 1h3v2h3v2h12V3h3V1h3v10h2v9h-2v2h-3v2H5v-2H2v-2H0v-9h2z"/><path fill="#171731" d="M7 11h3v5H7zm11 0h3v5h-3zm-6 5h4v2h-4z"/><path fill="#e584ab" d="M3 16h3v2H3zm19 0h3v2h-3z"/></svg>关于我</h2>
+        <p>我是 Night，2026 届本科，专业是计算机科学与技术。我喜欢从自己遇到的问题出发做产品。我来确定功能和交互，用 AI 辅助写代码，再结合测试和实际使用打磨细节。</p>
+        <p>我为听障同学设计的无障碍英语四级学习平台，获得了全国 AIGC 创新赛二等奖。</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:3091802204@qq.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>3091802204@qq.com</a>
+        <a href="https://github.com/NightMin2002" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>NightMin2002</a>
+        <button type="button" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制作品集链接</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Night</span>
+    <a href="#top">回到顶部<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 
-  <script src="js/main.js"></script>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button class="close" aria-label="关闭项目详情"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <img class="poster" alt="" width="216" height="106">
+    <div class="content">
+      <h2 id="dialog-title"></h2>
+      <div class="body"></div>
+      <button type="button" class="copy"><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制项目链接</button>
+    </div>
+    <div role="status" class="notice"></div>
+  </dialog>
+  <div role="status" class="notice"></div>
 </body>
 </html>
