@@ -23,219 +23,206 @@
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.8 4-4M8.5 10l-3 3a4 4 0 1 0 5.6 5.6l2.9-2.9M10 8.3l2.9-2.9a4 4 0 0 1 5.6 5.6l-3 3"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23A11.6 11.6 0 0 1 12 5.78c1.02 0 2.04.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18a4.62 4.62 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.48 5.93.43.37.81 1.1.81 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></symbol>
   </svg>
-  <a class="skip" href="#projects">跳到作品</a>
-  <header class="sky" id="top">
-    <div class="scene">
-      <img src="assets/night.png" alt="" width="720" height="264" fetchpriority="high">
-      <i></i><i></i><i></i><i></i><i></i>
-      <button class="cat" type="button" aria-label="摸摸屋顶上的猫" hidden>
-        <svg viewBox="0 0 13 12" aria-hidden="true"><path fill="#ff92b5" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path fill="#ffe5db" d="M2 3h2v1H3v1H2z"/></svg>
-      </button>
-    </div>
-    <nav class="wrap" aria-label="主导航">
-      <a class="brand" href="#top"><img src="assets/moon.svg" width="35" height="35" alt="">Night</a>
-      <a href="#projects">作品</a>
-      <a href="#about">关于我</a>
-      <a class="github" href="https://github.com/NightMin2002" target="_blank" rel="noopener" aria-label="Night 的 GitHub 主页">
-        <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
-      </a>
-    </nav>
-    <div class="intro wrap">
-      <h1>你好，我是 <span>Night</span><svg aria-hidden="true" viewBox="0 0 40 40" class="shine"><path fill="#ffe2a0" d="M12 3h4v8h4v4h8v4h-8v4h-4v8h-4v-8H8v-4H0v-4h8v-4h4z"/><path fill="#bb9aff" d="M32 24h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/></svg></h1>
-      <p>独立开发者，用 AI 做工具、游戏和无障碍应用。</p>
-      <div class="actions">
-        <a class="button primary" href="#projects">查看作品<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="button" href="mailto:3091802204@qq.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>联系我</a>
+  <div id="page">
+    <a class="skip" href="#projects">跳到作品</a>
+    <header class="sky" id="top">
+      <div class="scene">
+        <img src="assets/night.png" alt="" width="720" height="264" fetchpriority="high">
+        <div class="sky-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        <span role="button" tabindex="0" class="cat" aria-label="摸摸屋顶上的猫" hidden>
+          <svg viewBox="0 0 13 12" aria-hidden="true"><path fill="#ff92b5" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path fill="#ffe5db" d="M2 3h2v1H3v1H2z"/></svg>
+        </span>
       </div>
-    </div>
-  </header>
-  <main class="wrap">
-    <section id="projects" aria-labelledby="work-title">
-      <div class="section-head">
-        <h2 id="work-title"><svg class="pixel" viewBox="0 0 28 24" aria-hidden="true"><path fill="#896de1" d="M2 2h10v2h2v1h12v2h2v13h-2v2H2v-2H0V4h2z"/><path fill="#eee6ff" d="M4 7h19v10H4z"/><path fill="#bcabff" d="M0 9h28v11h-2v2H2v-2H0z"/><path fill="#a389ed" d="M2 20h24v2H2z"/></svg>精选作品</h2>
-        <div class="filters" role="group" aria-label="按类型筛选作品" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="app" aria-pressed="false">应用</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI 工具</button>
-          <button type="button" data-filter="game" aria-pressed="false">游戏</button>
+      <nav class="wrap" aria-label="主导航">
+        <a class="brand" href="#top"><img src="assets/moon.svg" width="35" height="35" alt="">Night</a>
+        <a href="#projects">作品</a>
+        <a href="#about">关于我</a>
+        <a class="github" href="https://github.com/NightMin2002" target="_blank" rel="noopener" aria-label="Night 的 GitHub 主页">
+          <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+        </a>
+      </nav>
+      <div class="intro wrap">
+        <h1>你好，我是 <span>Night</span><svg aria-hidden="true" viewBox="0 0 40 40" class="shine"><path fill="#ffe2a0" d="M12 3h4v8h4v4h8v4h-8v4h-4v8h-4v-8H8v-4H0v-4h8v-4h4z"/><path fill="#bb9aff" d="M32 24h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/></svg></h1>
+        <p>独立开发者，用 AI 做工具、游戏和无障碍应用。</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">查看作品<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
-      <div class="grid">
-
-        <!-- Ω Notes -->
-        <article class="project" id="omega-notes" data-type="app">
-          <a class="card" href="#omega-notes">
-            <div class="cover">
-              <img src="assets/omega.png" alt="" width="216" height="106">
-            </div>
-            <div class="summary">
-              <h3>Ω Notes<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>电脑和手机都能离线记笔记，联网后同步。</p>
-              <small>Vue 3 · TypeScript · Tauri</small>
-            </div>
-          </a>
-          <div class="story">
-            <p>同一篇笔记，在电脑和手机上断网改了两次。重新联网时，应该留下哪一版？</p>
-            <p>我的做法是两版都留。笔记先写入本地 SQLite，用户可以接入自己的 Supabase 开启同步。两端的修改冲突时，应用会生成一份带「同步冲突」标签的副本，方便逐段比对。</p>
-            <p>自动化测试还覆盖了上传期间继续编辑、云端写入失败等情况。Windows 和 Android 安装包都通过 GitHub Actions 构建。</p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/NightMin2002/omega-notes/releases/latest" target="_blank" rel="noopener">下载安装包</a>
-              <a class="button" href="https://github.com/NightMin2002/omega-notes" target="_blank" rel="noopener">项目源码</a>
-              <a class="button" href="https://github.com/NightMin2002/omega-notes/blob/main/src/data/sync-engine.ts" target="_blank" rel="noopener">同步实现</a>
-              <a class="button" href="https://github.com/NightMin2002/omega-notes/blob/main/tests/sync-engine.test.ts" target="_blank" rel="noopener">测试用例</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 桌面宠物 -->
-        <article class="project" id="desktop-pet" data-type="app">
-          <a class="card" href="#desktop-pet">
-            <div class="cover">
-              <img src="assets/pet.png" alt="" width="216" height="106">
-            </div>
-            <div class="summary">
-              <h3>桌面宠物<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>一只在 Windows 窗口间跳跃的机械宠物。</p>
-              <small>Godot · GDScript · C#</small>
-            </div>
-          </a>
-          <div class="story">
-            <p>我想让桌面上的小家伙站在窗口边缘、跟着鼠标转动眼睛，同时不影响正常办公。它的眼睛、外壳和光效都由代码实时绘制。</p>
-            <p>我用 C# 读取窗口位置，把可见的边缘变成宠物的落脚点。鼠标碰到宠物时可以拖动它，离开后点击会落到下方的应用上。</p>
-            <p>最容易出问题的是边界。鼠标在边缘来回移动时，窗口会反复切换状态。我给离开动作加了很短的缓冲时间，减少闪烁和误触。</p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/NightMin2002/GodotDesktopPet/releases/latest" target="_blank" rel="noopener">下载 Windows 版</a>
-              <a class="button" href="https://github.com/NightMin2002/GodotDesktopPet" target="_blank" rel="noopener">项目源码</a>
-              <a class="button" href="https://github.com/NightMin2002/GodotDesktopPet/blob/v2.3/core/hit_region_manager.gd#L137-L180" target="_blank" rel="noopener">鼠标穿透实现</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 无障碍 CET-4 学习平台 -->
-        <article class="project" id="cet4" data-type="app ai">
-          <a class="card" href="#cet4">
-            <div class="cover">
-              <img src="assets/cet4.png" alt="" width="216" height="106">
-              <span class="award"><svg aria-hidden="true" viewBox="0 0 18 18"><path fill="currentColor" d="M4 1h10v2h3v5h-2v2h-3v1h-2v3h3v2H5v-2h3v-3H6v-1H3V8H1V3h3zm0 4H3v2h1v1h1zm10 0-1 3h1V7h1V5z" fill-rule="evenodd"/></svg>全国二等奖</span>
-            </div>
-            <div class="summary">
-              <h3>无障碍 CET-4 学习平台<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>用 AI 问答和手语视频陪听障学生备考。</p>
-              <small>JavaScript · Node.js · SSE</small>
-            </div>
-          </a>
-          <div class="story">
-            <p>我从自己的听障经历出发，想解决备考时常遇到的一个问题。遇到听不清的讲解，能不能换一种方式继续学？</p>
-            <p>我把手语视频、分类词汇和情景对话放在一起。学习者遇到不理解的表达，可以通过文字向 AI 提问，并结合上文继续追问。</p>
-            <p>我负责产品设计与开发，接入多个模型，用流式输出逐步呈现回答。项目经历了六个版本的迭代，获得全国 AIGC 创新赛二等奖。</p>
-            <div class="actions">
-              <a class="button primary" href="mailto:3091802204@qq.com?subject=%E4%BA%A4%E6%B5%81%E9%A1%B9%E7%9B%AE%20%C2%B7%20%E6%97%A0%E9%9A%9C%E7%A2%8D%20CET-4%20%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0">联系我交流项目</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- MCP 工具集 -->
-        <article class="project" id="mcp" data-type="ai">
-          <a class="card" href="#mcp">
-            <div class="cover">
-              <img src="assets/mcp.png" alt="" width="216" height="106">
-            </div>
-            <div class="summary">
-              <h3>MCP 工具集<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>让 AI 助手记住项目约定，搜索和阅读网页。</p>
-              <small>TypeScript · Node.js · Playwright</small>
-            </div>
-          </a>
-          <div class="story">
-            <p>切换 AI 助手时，我经常得重新交代项目约定。为此，我做了一个记忆服务，把开发规则、踩过的坑和常用知识分开存储，还能控制哪些客户端可以读到每条记录。</p>
-            <p>另一个服务让 AI 助手可以读取动态网页。我用 Playwright 渲染页面，提取正文并转换成 Markdown。连续操作时复用浏览器会话，省去反复打开页面的步骤。</p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/NightMin2002/my-web-fetcher-mcp/blob/main/src/tools/fetch.ts" target="_blank" rel="noopener">网页提取模块</a>
-              <a class="button" href="https://github.com/NightMin2002/my-web-fetcher-mcp/blob/main/src/tools/session.ts" target="_blank" rel="noopener">会话管理模块</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 霓虹方块 -->
-        <article class="project" id="app-zero" data-type="game">
-          <a class="card" href="#app-zero">
-            <div class="cover">
-              <img src="assets/blocks.png" alt="" width="216" height="106">
-            </div>
-            <div class="summary">
-              <h3>霓虹方块<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>解锁技能，挑战六种不同的消除玩法。</p>
-              <small>React Native · Expo · Skia</small>
-            </div>
-          </a>
-          <div class="story">
-            <p>我想让同一套方块规则有更多玩法。玩家可以选择重力、反转或隐形等模式，积累星币，逐步解锁技能和新的棋盘尺寸。</p>
-            <p>我负责玩法和产品设计，借助 AI 编程工具实现游戏。任务系统会在每天首次进入时刷新挑战，结算时更新进度，领取奖励后保存状态，避免重复发放。</p>
-            <p>游戏用 Skia 绘制棋盘和粒子效果。仓库提供了项目源码和 Android 构建说明。</p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/NightMin2002/App-Zero" target="_blank" rel="noopener">项目源码</a>
-              <a class="button" href="https://github.com/NightMin2002/App-Zero/blob/master/src/tasks.js#L178-L266" target="_blank" rel="noopener">任务系统</a>
-              <a class="button" href="https://github.com/NightMin2002/App-Zero/blob/master/docs/BUILD.md" target="_blank" rel="noopener">构建说明</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- AI 前端编辑器 -->
-        <article class="project" id="ai-ide" data-type="ai">
-          <a class="card" href="#ai-ide">
-            <div class="cover">
-              <img src="assets/ide.png" alt="" width="216" height="106">
-            </div>
-            <div class="summary">
-              <h3>AI 前端编辑器<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>边写代码边看效果，遇到问题随时问 AI。</p>
-              <small>HTML · CSS · JavaScript</small>
-            </div>
-          </a>
-          <div class="story">
-            <p>我把 HTML、CSS 和 JavaScript 编辑器放在同一个页面，修改代码时可以直接看到渲染结果，还可以把常用片段保存成模板。</p>
-            <p>碰到实现难点时，可以在编辑器里让 AI 把任务拆成几步，生成代码片段，或帮忙分析错误。拿到建议后，马上就能在预览区验证修改效果。</p>
-            <div class="actions">
-              <a class="button primary" href="mailto:3091802204@qq.com?subject=%E4%BA%A4%E6%B5%81%E9%A1%B9%E7%9B%AE%20%C2%B7%20AI%20%E5%89%8D%E7%AB%AF%E7%BC%96%E8%BE%91%E5%99%A8">联系我交流项目</a>
-            </div>
-          </div>
-        </article>
-
+    </header>
+    <main class="wrap">
+      <div class="ambient" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
+      <section id="projects" aria-labelledby="work-title">
+        <div class="section-head">
+          <h2 id="work-title"><svg class="pixel" viewBox="0 0 28 24" aria-hidden="true"><path fill="#896de1" d="M2 2h10v2h2v1h12v2h2v13h-2v2H2v-2H0V4h2z"/><path fill="#eee6ff" d="M4 7h19v10H4z"/><path fill="#bcabff" d="M0 9h28v11h-2v2H2v-2H0z"/><path fill="#a389ed" d="M2 20h24v2H2z"/></svg>精选作品</h2>
+          <div class="filters" role="group" aria-label="按类型筛选作品" hidden>
+            <i aria-hidden="true"></i>
+            <span role="button" tabindex="0" data-filter="all" aria-pressed="true">全部</span>
+            <span role="button" tabindex="0" data-filter="app" aria-pressed="false">应用</span>
+            <span role="button" tabindex="0" data-filter="ai" aria-pressed="false">AI 工具</span>
+            <span role="button" tabindex="0" data-filter="game" aria-pressed="false">游戏</span>
+          </div>
+        </div>
+        <div class="grid">
+
+          <!-- Ω Notes -->
+          <article class="project" id="omega-notes" data-type="app">
+            <a class="card" href="#omega-notes">
+              <div class="cover">
+                <img src="assets/omega.png" alt="" width="216" height="106">
+              </div>
+              <div class="summary">
+                <h3>Ω Notes<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+                <p>离线写笔记，联网后跨设备同步。</p>
+                <small>Vue 3 · TypeScript · Tauri</small>
+              </div>
+            </a>
+            <div class="story">
+              <p>电脑和手机都离线改过同一篇笔记，联网后该留哪一版？</p>
+              <p>我选择保留两版。笔记先存入本地 SQLite，启用 Supabase 同步后，遇到冲突就生成带标签的副本，方便逐段比对。</p>
+              <p>自动化测试覆盖了双端冲突、上传时继续编辑和断网重试。Windows 与 Android 安装包通过 GitHub Actions 构建。</p>
+              <div class="actions">
+                <a class="button primary" href="https://github.com/NightMin2002/omega-notes/releases/latest" target="_blank" rel="noopener">下载安装包</a>
+                <a class="button" href="https://github.com/NightMin2002/omega-notes" target="_blank" rel="noopener">项目源码</a>
+                <a class="button" href="https://github.com/NightMin2002/omega-notes/blob/main/src/data/sync-engine.ts" target="_blank" rel="noopener">同步实现</a>
+                <a class="button" href="https://github.com/NightMin2002/omega-notes/blob/main/tests/sync-engine.test.ts" target="_blank" rel="noopener">测试用例</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI 前端编辑器 -->
+          <article class="project" id="ai-ide" data-type="ai">
+            <a class="card" href="#ai-ide">
+              <div class="cover">
+                <img src="assets/ide.png" alt="" width="216" height="106">
+              </div>
+              <div class="summary">
+                <h3>HCJ Studio<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+                <p>实时预览前端代码，随时向 AI 提问。</p>
+                <small>CodeMirror 6 · JavaScript</small>
+              </div>
+            </a>
+            <a class="demo" href="https://html.nightmin.com/" target="_blank" rel="noopener" aria-label="在线体验 HCJ Studio，在新标签页打开">在线体验<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div class="story">
+              <p>在同一个页面里编辑 HTML、CSS 和 JavaScript，代码一改，预览区就能看到变化。常用片段可以保存下来，在下个项目里复用。</p>
+              <p>我把 AI 助手放进侧栏，方便对照当前代码拆解任务、分析报错。编辑和实时预览可以直接使用，AI 对话需要自行配置模型接口。</p>
+              <div class="actions">
+                <a class="button primary launch" href="https://html.nightmin.com/" target="_blank" rel="noopener" aria-label="在线体验 HCJ Studio，在新标签页打开">在线体验<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 无障碍 CET-4 学习平台 -->
+          <article class="project" id="cet4" data-type="app ai">
+            <a class="card" href="#cet4">
+              <div class="cover">
+                <img src="assets/cet4.png" alt="" width="216" height="106">
+                <span class="award"><svg aria-hidden="true" viewBox="0 0 18 18"><path fill="currentColor" d="M4 1h10v2h3v5h-2v2h-3v1h-2v3h3v2H5v-2h3v-3H6v-1H3V8H1V3h3zm0 4H3v2h1v1h1zm10 0-1 3h1V7h1V5z" fill-rule="evenodd"/></svg>全国二等奖</span>
+              </div>
+              <div class="summary">
+                <h3>无障碍 CET-4 学习平台<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+                <p>用手语视频和 AI 问答辅助备考。</p>
+                <small>JavaScript · Node.js · SSE</small>
+              </div>
+            </a>
+            <div class="story">
+              <p>备考英语四级时，听不清讲解是我常遇到的困难。我想给有同样经历的同学多一种学习方式。</p>
+              <p>平台把手语视频、分类词汇和情景对话放在一起。遇到不懂的表达，可以用文字向 AI 提问，结合上文继续追问。</p>
+              <p>我负责产品设计与开发，接入多个模型，让回答逐步显示。平台迭代了六个版本，获得全国 AIGC 创新赛二等奖。</p>
+            </div>
+          </article>
+
+          <!-- 桌面宠物 -->
+          <article class="project" id="desktop-pet" data-type="app">
+            <a class="card" href="#desktop-pet">
+              <div class="cover">
+                <img src="assets/pet.png" alt="" width="216" height="106">
+              </div>
+              <div class="summary">
+                <h3>桌面宠物<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+                <p>在窗口间跳跃，目光跟随鼠标。</p>
+                <small>Godot · GDScript · C#</small>
+              </div>
+            </a>
+            <div class="story">
+              <p>我把窗口边缘变成宠物的落脚点。它会跟着鼠标转动眼睛，也能被拖到另一个窗口。外壳、眼睛和光效都用代码绘制。</p>
+              <p>为了让宠物不挡住桌面操作，我用 C# 判断鼠标是否进入可点击区域，并在离开时加了一点延迟。这样鼠标在边缘微动时，窗口就不会反复闪烁。</p>
+              <div class="actions">
+                <a class="button primary" href="https://github.com/NightMin2002/GodotDesktopPet/releases/latest" target="_blank" rel="noopener">下载 Windows 版</a>
+                <a class="button" href="https://github.com/NightMin2002/GodotDesktopPet" target="_blank" rel="noopener">项目源码</a>
+                <a class="button" href="https://github.com/NightMin2002/GodotDesktopPet/blob/v2.3/core/hit_region_manager.gd#L137-L180" target="_blank" rel="noopener">鼠标穿透实现</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 霓虹方块 -->
+          <article class="project" id="app-zero" data-type="game">
+            <a class="card" href="#app-zero">
+              <div class="cover">
+                <img src="assets/blocks.png" alt="" width="216" height="106">
+              </div>
+              <div class="summary">
+                <h3>霓虹方块<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+                <p>解锁技能，挑战六种消除玩法。</p>
+                <small>React Native · Expo · Skia</small>
+              </div>
+            </a>
+            <div class="story">
+              <p>我设计了重力、反转、隐形等六种模式，让玩家通过每日挑战积累星币，解锁新技能和棋盘尺寸。</p>
+              <p>我用 AI 辅助实现游戏逻辑，用 Skia 绘制棋盘和粒子效果。任务系统每天刷新，按每局表现更新进度，持久化领取记录，防止重复发奖。</p>
+              <div class="actions">
+                <a class="button primary" href="https://github.com/NightMin2002/App-Zero" target="_blank" rel="noopener">项目源码</a>
+                <a class="button" href="https://github.com/NightMin2002/App-Zero/blob/master/src/tasks.js#L178-L266" target="_blank" rel="noopener">任务系统</a>
+                <a class="button" href="https://github.com/NightMin2002/App-Zero/blob/master/docs/BUILD.md" target="_blank" rel="noopener">构建说明</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div>
+          <h2 id="about-title"><svg class="pixel" viewBox="0 0 28 26" aria-hidden="true"><path fill="#baabfb" d="M2 1h3v2h3v2h12V3h3V1h3v10h2v9h-2v2h-3v2H5v-2H2v-2H0v-9h2z"/><path fill="#171731" d="M7 11h3v5H7zm11 0h3v5h-3zm-6 5h4v2h-4z"/><path fill="#e584ab" d="M3 16h3v2H3zm19 0h3v2h-3z"/></svg>关于我</h2>
+          <p>我是 Night，2026 届，计算机科学与技术专业。我从日常遇到的问题出发设计产品，用 AI 辅助编程，再通过测试和实际使用打磨细节。</p>
+          <p>我为听障同学做的英语四级学习平台获得了全国 AIGC 创新赛二等奖。</p>
+        </div>
+        <div class="profiles">
+          <a href="https://github.com/NightMin2002" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>NightMin2002</a>
+          <span role="button" tabindex="0" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制作品集链接</span>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Night</span>
+      <a href="#top">回到顶部<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </footer>
+
+    <div id="page-rail" class="rail" aria-label="页面滚动条" role="scrollbar" aria-controls="page"
+         aria-valuenow="0" tabindex="0" hidden><span></span></div>
+  </div>
+
+  <div class="overlay" hidden>
+    <section class="viewer" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <span class="close" role="button" tabindex="0" aria-label="关闭项目详情">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </span>
+      <div id="details" tabindex="0" aria-label="项目内容" role="region">
+        <img class="poster" alt="" width="216" height="106">
+        <div class="content">
+          <h2 id="dialog-title"></h2>
+          <div class="body"></div>
+          <span class="copy" role="button" tabindex="0"><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制项目链接</span>
+        </div>
+      </div>
+      <div id="detail-rail" class="rail" aria-label="详情滚动条" role="scrollbar" aria-controls="details"
+           aria-valuenow="0" tabindex="0" hidden><span></span></div>
     </section>
-
-    <section id="about" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title"><svg class="pixel" viewBox="0 0 28 26" aria-hidden="true"><path fill="#baabfb" d="M2 1h3v2h3v2h12V3h3V1h3v10h2v9h-2v2h-3v2H5v-2H2v-2H0v-9h2z"/><path fill="#171731" d="M7 11h3v5H7zm11 0h3v5h-3zm-6 5h4v2h-4z"/><path fill="#e584ab" d="M3 16h3v2H3zm19 0h3v2h-3z"/></svg>关于我</h2>
-        <p>我是 Night，2026 届本科，专业是计算机科学与技术。我喜欢从自己遇到的问题出发做产品。我来确定功能和交互，用 AI 辅助写代码，再结合测试和实际使用打磨细节。</p>
-        <p>我为听障同学设计的无障碍英语四级学习平台，获得了全国 AIGC 创新赛二等奖。</p>
-      </div>
-      <div class="contact">
-        <a href="mailto:3091802204@qq.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>3091802204@qq.com</a>
-        <a href="https://github.com/NightMin2002" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>NightMin2002</a>
-        <button type="button" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制作品集链接</button>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap">
-    <span>© 2026 Night</span>
-    <a href="#top">回到顶部<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </footer>
-
-  <dialog aria-labelledby="dialog-title">
-    <form method="dialog"><button class="close" aria-label="关闭项目详情"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-    <img class="poster" alt="" width="216" height="106">
-    <div class="content">
-      <h2 id="dialog-title"></h2>
-      <div class="body"></div>
-      <button type="button" class="copy"><svg class="icon" aria-hidden="true"><use href="#link"/></svg>复制项目链接</button>
-    </div>
-    <div role="status" class="notice"></div>
-  </dialog>
-  <div role="status" class="notice"></div>
+  </div>
+  <div role="status" class="notice" aria-live="polite"></div>
 </body>
 </html>
