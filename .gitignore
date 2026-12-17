@@ -7,3 +7,6 @@ extract_*.txt
 .DS_Store
 Thumbs.db
 *.log
+
+# Vercel output
+/dist/

@@ -17,4 +17,6 @@
 
 [GitHub 仓库](https://github.com/NightMin2002/nightmin.com) 已连接 [Vercel 项目](https://vercel.com/nightmins-projects/nightmin-com)。推送到 `main` 会触发正式部署。只改文字时也可以在 GitHub 打开 `index.html`，点击铅笔编辑，检查差异后提交。
 
-发布后，用未登录的浏览器打开首页和改过的项目链接，确认按钮可以访问。
+Vercel 会运行 `node build.mjs`，将 CSS 和 JavaScript 嵌入发布用的 HTML，给图片地址加上内容版本号。这样回访时，浏览器不会把新版页面和旧版样式、脚本组合在一起。日常只需修改源码，`dist/` 由部署自动生成。
+
+要检查发布版本，在仓库目录运行 `node build.mjs`，打开 `dist/index.html`。发布后还可以用之前访问过网站的浏览器重新打开首页，确认能点出小猫的爱心、切换分类并打开作品。

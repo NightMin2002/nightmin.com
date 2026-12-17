@@ -57,6 +57,10 @@ nav, .intro { position: relative; pointer-events: none; }
 .intro h1, .intro p { width: fit-content; pointer-events: auto; }
 .sky a, .cat { pointer-events: auto; }
 .cat { position: absolute; left: 72.5%; top: 54%; width: 7%; height: 26%; }
+/* Include the ears and curling tail without moving the heart. */
+.cat::before, .cat::after { content: ""; position: absolute; }
+.cat::before { inset: -5px; }
+.cat::after { left: 75%; top: 80%; width: 72%; height: 62%; }
 .cat:focus-visible { border-radius: 50%; }
 .cat svg {
   width: 30%; position: absolute; top: -5%; left: 34%; opacity: 0;

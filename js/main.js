@@ -27,6 +27,20 @@ document.addEventListener('keydown', event => {
   }
 });
 
+const cat = document.querySelector('.cat');
+const lights = document.querySelector('.sky-lights');
+cat.hidden = false;
+let heartTimer;
+cat.addEventListener('click', () => {
+  cat.classList.add('happy');
+  lights.classList.add('shooting');
+  clearTimeout(heartTimer);
+  heartTimer = setTimeout(() => {
+    cat.classList.remove('happy');
+    lights.classList.remove('shooting');
+  }, 1300);
+});
+
 // Reuse the real scroll position for wheel, keyboard and touch. Draw only the rail.
 function bindRail(rail, scroller, content) {
   const thumb = rail.firstElementChild;
@@ -244,20 +258,6 @@ for (const control of document.querySelectorAll('.copy')) {
     animate(notice, [{opacity: 0, translate: '0 7px'}, {opacity: 1, translate: '0 0'}], 240);
   });
 }
-
-const cat = document.querySelector('.cat');
-const lights = document.querySelector('.sky-lights');
-cat.hidden = false;
-let heartTimer;
-cat.addEventListener('click', () => {
-  cat.classList.add('happy');
-  lights.classList.add('shooting');
-  clearTimeout(heartTimer);
-  heartTimer = setTimeout(() => {
-    cat.classList.remove('happy');
-    lights.classList.remove('shooting');
-  }, 1300);
-});
 
 // Pointer effects run only on precise pointing devices and while the mouse moves.
 const sky = document.querySelector('.sky');
